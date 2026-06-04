@@ -47,7 +47,8 @@ jobs:
 
       - name: Scan for obvious credential leaks
         run: |
-          if grep -RInE 'github_pat_|[0-9]{8,10}:AA[A-Za-z0-9_-]{20,}' --exclude-dir=.git .; then
+          pattern='github''_pat_|[0-9]{8,10}:AA[A-Za-z0-9_-]{20,}'
+          if grep -RInE "$pattern" --exclude-dir=.git .; then
             echo "Possible secret found"
             exit 1
           fi
