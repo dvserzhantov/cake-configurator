@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/config.php';
+require __DIR__ . '/app.php';
 
 function tg_api(string $method, array $params): array
 {
@@ -95,7 +95,7 @@ function session_delete(int $chatId): void
 
 function filling_by_id(string $id): ?array
 {
-    foreach (configurator_options()['fillings'] as $filling) {
+    foreach (app_fillings('ru') as $filling) {
         if ($filling['id'] === $id) {
             return $filling;
         }
@@ -106,7 +106,7 @@ function filling_by_id(string $id): ?array
 function send_filling_cards(int $chatId): void
 {
     tg_message($chatId, 'Выберите начинку. Под каждой карточкой есть кнопка <b>Эта</b>.');
-    foreach (array_slice(configurator_options()['fillings'], 0, 6) as $filling) {
+    foreach (app_fillings('ru') as $filling) {
         $url = rtrim(SITE_URL, '/') . '/' . $filling['image'];
         $caption = '<b>' . htmlspecialchars($filling['name']) . "</b>\n" . htmlspecialchars($filling['description']);
         tg_photo($chatId, $url, $caption, inline_keyboard([[

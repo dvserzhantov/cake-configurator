@@ -12,13 +12,25 @@ For confectioners, the project turns messy chat requests into structured orders.
 
 The result is a lightweight sales assistant for a cake business: simple for the customer, practical for the confectioner, and easy to deploy on standard PHP hosting.
 
+## Version 1.1 Highlights
+
+- English-first public configurator with language switcher for English, Spanish, and Russian.
+- Mobile-first 8-step cake wizard: guests, calculated weight, filling, print, inscription, date, address, and price estimate.
+- Magic-link admin authorization without passwords.
+- Admin dashboard for recent web and Telegram orders.
+- Customer cabinet creation from the admin dashboard.
+- Private customer cabinet links for uploading order files, references, logos, and print images.
+- Admin-side file upload into customer cabinets.
+
 ## Setup
 
 1. Copy `config.example.php` to `config.php`.
 2. Put database credentials, Telegram bot token, and site URL into `config.php`.
-3. Import `schema.sql` or let the app create tables on first request.
-4. Upload files to the `/tort/` web directory.
-5. Set Telegram webhook:
+3. Set `APP_SECRET` to a long random string.
+4. Set `ADMIN_EMAILS` to a comma-separated list of admin email addresses allowed to receive magic links.
+5. Import `schema.sql` or let the app create tables on first request.
+6. Upload files to the `/tort/` web directory.
+7. Set Telegram webhook:
 
 ```bash
 https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://example.com/tort/telegram_webhook.php
@@ -29,5 +41,8 @@ https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://example.com/tort/tele
 - `index.php` - mobile-first web wizard.
 - `submit_order.php` - web order endpoint.
 - `telegram_webhook.php` - Telegram bot scenario.
+- `admin/` - magic-link admin dashboard.
+- `cabinet.php` - customer cabinet upload page.
+- `app.php` - shared database, i18n, schema and helper functions.
 - `assets/` - styles, scripts, logo, filling and design images.
 - `schema.sql` - MySQL tables.

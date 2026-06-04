@@ -10,6 +10,9 @@ const TELEGRAM_BOT_TOKEN = 'paste_bot_token_here';
 const TELEGRAM_MANAGER_CHAT_ID = '';
 const SITE_URL = 'https://example.com/tort';
 
+const APP_SECRET = 'generate-a-long-random-secret';
+const ADMIN_EMAILS = 'owner@example.com';
+
 const BASE_PRICE_PER_KG = 3000;
 const DELIVERY_PRICE = 0;
 

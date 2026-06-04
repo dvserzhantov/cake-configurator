@@ -11,6 +11,7 @@ const weightValue = document.querySelector('#weightValue');
 const weightExplain = document.querySelector('#weightExplain');
 const statusBox = document.querySelector('#formStatus');
 const basePrice = Number(window.CONFIGURATOR_DATA?.basePricePerKg || 3000);
+const copy = window.CONFIGURATOR_DATA?.copy || {};
 
 let currentStep = 0;
 let extraWeight = 0;
@@ -70,7 +71,7 @@ function updateState() {
     const baseWeight = recommendedWeight(people);
     const weight = currentWeight();
     const price = Math.round(weight * basePrice);
-    const printEnabled = getValue('decor') !== 'Без печати';
+    const printEnabled = getValue('decor') !== (copy.print_no || 'No');
     const inscriptionEnabled = getValue('inscription_needed') === 'yes';
     const printInput = getField('reference_file');
     const inscriptionInput = getField('inscription');
@@ -89,18 +90,18 @@ function updateState() {
     weightValue.textContent = formatWeight(weight);
     weightExplain.textContent = extraWeight > 0
         ? `Базовый расчет ${formatWeight(baseWeight)} + запас ${formatWeight(extraWeight)}.`
-        : 'По 200 г на человека с округлением до 0.5 кг.';
+        : (copy.weight_note || 'About 200 g per person, rounded to 0.5 kg.');
     priceValue.textContent = money.format(price);
     finalPrice.textContent = money.format(price);
 
     const items = [
-        ['Гостей', `${people} человек`],
-        ['Вес', formatWeight(weight)],
-        ['Начинка', getValue('filling') || 'Не выбрана'],
-        ['Печать', printEnabled ? 'Да' : 'Нет'],
-        ['Надпись', getValue('inscription') || 'Нет'],
-        ['Дата', getValue('delivery_date') || 'Не выбрана'],
-        ['Адрес', getValue('delivery_address') || 'Не указан'],
+        [copy.summary_guests || 'Guests', `${people}`],
+        [copy.summary_weight || 'Weight', formatWeight(weight)],
+        [copy.summary_filling || 'Filling', getValue('filling') || (copy.not_selected || 'Not selected')],
+        [copy.summary_print || 'Print', printEnabled ? (copy.yes || 'Yes') : (copy.no || 'No')],
+        [copy.summary_inscription || 'Inscription', getValue('inscription') || (copy.no || 'No')],
+        [copy.summary_date || 'Date', getValue('delivery_date') || (copy.not_selected || 'Not selected')],
+        [copy.summary_address || 'Address', getValue('delivery_address') || (copy.not_set || 'Not set')],
     ];
 
     summaryList.innerHTML = items.map(([label, value]) => `
@@ -181,7 +182,7 @@ form.addEventListener('submit', async (event) => {
     }
 
     statusBox.classList.remove('error');
-    statusBox.textContent = 'Отправляем заявку...';
+    statusBox.textContent = copy.sending || 'Sending order...';
     submitButton.disabled = true;
 
     try {
@@ -191,10 +192,11 @@ form.addEventListener('submit', async (event) => {
         });
         const result = await response.json();
         if (!response.ok || !result.ok) {
-            throw new Error(result.error || 'Не удалось отправить заявку');
+            throw new Error(result.error || copy.send_error || 'Could not send the order');
         }
 
-        statusBox.textContent = `Заявка №${result.order_id} отправлена. Мы свяжемся для подтверждения.`;
+        const sentTemplate = copy.sent || 'Order #%s has been sent. We will contact you to confirm.';
+        statusBox.textContent = sentTemplate.replace('%s', result.order_id);
         form.reset();
         extraWeight = 0;
         setStep(0);
