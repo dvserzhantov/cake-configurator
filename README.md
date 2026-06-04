@@ -2,6 +2,16 @@
 
 PHP/MySQL cake order configurator with a Telegram bot webhook.
 
+## Project Value
+
+This project helps customers order a custom cake without a long consultation at the very beginning. Instead of asking the user to know cake weight, technical decoration details, or filling names in advance, the configurator walks them through simple choices: number of guests, recommended cake weight, filling, print, inscription, delivery date, and address.
+
+For customers, this lowers the barrier to placing an order. The first step is easy: choose how many people the cake is for. The system then suggests a suitable weight and gives clear options to add a little extra. Filling cards with photos and short descriptions make the choice more visual and less stressful. The same scenario works on the website and in Telegram, so users can order from the channel that feels most convenient.
+
+For confectioners, the project turns messy chat requests into structured orders. Every request is saved with the key production details: guests, weight, filling, print file, inscription, delivery date, address, and estimated price. This saves time on repetitive questions, reduces missed details, and makes it easier to confirm the order, calculate workload, and plan production.
+
+The result is a lightweight sales assistant for a cake business: simple for the customer, practical for the confectioner, and easy to deploy on standard PHP hosting.
+
 ## Setup
 
 1. Copy `config.example.php` to `config.php`.
