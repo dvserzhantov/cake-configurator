@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7e8">
+  <title>Cake Configurator</title>
+  <link rel="stylesheet" href="assets/mobile.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/cake-logo.svg" alt="">
+        <div>
+          <strong data-i18n="brand">Your Cake</strong>
+          <span data-i18n="brandSubtitle">simple order</span>
+        </div>
+      </div>
+      <nav class="lang" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="es">ES</button>
+        <button type="button" data-lang="ru">RU</button>
+      </nav>
+    </header>
+
+    <form id="cakeForm" class="wizard">
+      <div class="progress">
+        <span id="stepLabel">1 / 8</span>
+        <div><i id="progressBar"></i></div>
+      </div>
+
+      <section class="step active" data-step="0">
+        <h1 data-i18n="q1">How many people is the cake for?</h1>
+        <div class="people">
+          <button type="button" data-count="-1">-</button>
+          <label>
+            <span data-i18n="guests">Guests</span>
+            <input name="people_count" type="number" min="1" max="80" value="8" inputmode="numeric" required>
+          </label>
+          <button type="button" data-count="1">+</button>
+        </div>
+        <div class="chips">
+          <button type="button" data-people="6">6</button>
+          <button type="button" data-people="10">10</button>
+          <button type="button" data-people="15">15</button>
+          <button type="button" data-people="20">20</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="1">
+        <h1 data-i18n="q2">We calculated the weight</h1>
+        <div class="weight-card">
+          <span data-i18n="enough">Enough for the order</span>
+          <strong id="weightValue">2 kg</strong>
+          <small id="weightNote">About 200 g per person, rounded to 0.5 kg.</small>
+        </div>
+        <div class="chips stack">
+          <button type="button" data-extra="0" data-i18n="keep">Keep it</button>
+          <button type="button" data-extra="0.5">+ 0.5 kg</button>
+          <button type="button" data-extra="1">+ 1 kg</button>
+          <button type="button" data-extra="2">+ 2 kg</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="2">
+        <h1 data-i18n="q3">Filling</h1>
+        <div id="fillings" class="fillings"></div>
+      </section>
+
+      <section class="step" data-step="3">
+        <h1 data-i18n="q4">Print on the cake?</h1>
+        <div class="choice">
+          <label><input type="radio" name="print_needed" value="yes" checked><span data-i18n="yesPrint">Yes, add print</span></label>
+          <label><input type="radio" name="print_needed" value="no"><span data-i18n="no">No</span></label>
+        </div>
+        <label class="field" id="printFileField">
+          <span data-i18n="uploadPrint">Upload image for print</span>
+          <input type="file" name="reference_file" accept="image/*,.pdf">
+        </label>
+      </section>
+
+      <section class="step" data-step="4">
+        <h1 data-i18n="q5">Inscription on the cake board?</h1>
+        <div class="choice">
+          <label><input type="radio" name="inscription_needed" value="yes"><span data-i18n="yes">Yes</span></label>
+          <label><input type="radio" name="inscription_needed" value="no" checked><span data-i18n="no">No</span></label>
+        </div>
+        <label class="field" id="inscriptionField" hidden>
+          <span data-i18n="inscriptionText">What should it say?</span>
+          <input type="text" name="inscription">
+        </label>
+      </section>
+
+      <section class="step" data-step="5">
+        <h1 data-i18n="q6">Delivery date</h1>
+        <label class="field">
+          <span data-i18n="dateLabel">When do you need the cake?</span>
+          <input type="date" name="delivery_date" required>
+        </label>
+      </section>
+
+      <section class="step" data-step="6">
+        <h1 data-i18n="q7">Delivery address</h1>
+        <label class="field">
+          <span data-i18n="addressLabel">Where should we deliver?</span>
+          <input type="text" name="delivery_address" required>
+        </label>
+      </section>
+
+      <section class="step" data-step="7">
+        <h1 data-i18n="q8">Cake price estimate</h1>
+        <div class="total">
+          <span data-i18n="total">Estimated total</span>
+          <strong id="finalPrice">4500 RUB</strong>
+          <small data-i18n="finalNote">Final price is confirmed after checking print, decor and delivery address.</small>
+        </div>
+        <label class="field">
+          <span data-i18n="phone">Phone for confirmation</span>
+          <input type="tel" name="phone" required>
+        </label>
+        <label class="field">
+          <span data-i18n="name">Name</span>
+          <input type="text" name="customer_name">
+        </label>
+      </section>
+
+      <input type="hidden" name="weight_kg" value="2">
+      <input type="hidden" name="servings" value="8 people">
+      <input type="hidden" name="theme" value="Mobile cake order">
+      <input type="hidden" name="delivery_time" value="09:00">
+      <input type="hidden" name="delivery_type" value="Delivery">
+      <input type="hidden" name="decor" value="Yes, add print">
+      <input type="hidden" name="comment" value="Mobile app order">
+
+      <footer class="actions">
+        <button type="button" class="secondary" id="prevBtn" data-i18n="back">Back</button>
+        <button type="button" class="primary" id="nextBtn" data-i18n="next">Next</button>
+        <button type="submit" class="primary" id="submitBtn" data-i18n="submit">Send order</button>
+      </footer>
+      <p id="status" class="status" role="status"></p>
+    </form>
+  </main>
+
+  <script src="assets/app-config.js"></script>
+  <script src="assets/mobile.js"></script>
+</body>
+</html>

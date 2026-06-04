@@ -13,6 +13,9 @@ const SITE_URL = 'https://example.com/tort';
 const APP_SECRET = 'generate-a-long-random-secret';
 const ADMIN_EMAILS = 'owner@example.com';
 
+// Origins allowed to send orders from packaged mobile apps.
+const MOBILE_ALLOWED_ORIGINS = 'capacitor://localhost,ionic://localhost,http://localhost,https://localhost';
+
 const BASE_PRICE_PER_KG = 3000;
 const DELIVERY_PRICE = 0;
 

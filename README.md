@@ -7,6 +7,7 @@ PHP/MySQL cake order configurator with a Telegram bot webhook.
 - [User Guide](docs/USER_GUIDE.md) - how customers use the website, bot, and cabinet.
 - [Admin Guide](docs/ADMIN_GUIDE.md) - how confectioners use magic-link admin and customer cabinets.
 - [Deployment Guide](docs/DEPLOYMENT.md) - how to install on PHP/MySQL hosting.
+- [Mobile App Guide](docs/MOBILE_APP.md) - how to build the iOS and Android app.
 - [Roadmap](docs/ROADMAP.md) - current product direction and planned improvements.
 - [Security Policy](SECURITY.md) - secrets, tokens, cabinet links, and vulnerability handling.
 - [GitHub Tabs Guide](docs/GITHUB_TABS.md) - how to use this repository's Code, Issues, PRs, Actions, Projects, Wiki, Security, and Insights tabs.
@@ -32,6 +33,15 @@ The result is a lightweight sales assistant for a cake business: simple for the 
 - Private customer cabinet links for uploading order files, references, logos, and print images.
 - Admin-side file upload into customer cabinets.
 
+## Version 1.2 Mobile App
+
+- Capacitor mobile app source in `mobile/`.
+- One mobile wizard for iOS and Android.
+- English, Spanish, and Russian language switcher.
+- Order submission to the existing PHP/MySQL backend.
+- Mobile CORS support for Capacitor WebView origins.
+- Build instructions for Xcode and Android Studio.
+
 ## Setup
 
 1. Copy `config.example.php` to `config.php`.
@@ -56,6 +66,7 @@ https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://example.com/tort/tele
 - `app.php` - shared database, i18n, schema and helper functions.
 - `assets/` - styles, scripts, logo, filling and design images.
 - `schema.sql` - MySQL tables.
+- `mobile/` - Capacitor mobile app for iOS and Android.
 
 ## GitHub Collaboration
 

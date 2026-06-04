@@ -1,0 +1,15 @@
+{
+  "appId": "com.cakeconfigurator.app",
+  "appName": "Cake Configurator",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "cleartext": false
+  },
+  "ios": {
+    "scheme": "CakeConfigurator"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

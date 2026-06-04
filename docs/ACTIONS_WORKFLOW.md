@@ -37,6 +37,11 @@ jobs:
           test -f schema.sql
           test -f admin/index.php
           test -f cabinet.php
+          test -f mobile/package.json
+          test -f mobile/capacitor.config.json
+          test -f mobile/www/index.html
+          test -f mobile/www/assets/mobile.css
+          test -f mobile/www/assets/mobile.js
 
       - name: Ensure private config is not committed
         run: |

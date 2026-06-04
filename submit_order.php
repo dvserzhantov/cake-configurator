@@ -3,6 +3,13 @@ declare(strict_types=1);
 require __DIR__ . '/app.php';
 
 try {
+    handle_mobile_cors();
+
+    if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+        http_response_code(204);
+        exit;
+    }
+
     ensure_schema();
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

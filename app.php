@@ -11,6 +11,10 @@ if (!defined('ADMIN_EMAILS')) {
     define('ADMIN_EMAILS', '');
 }
 
+if (!defined('MOBILE_ALLOWED_ORIGINS')) {
+    define('MOBILE_ALLOWED_ORIGINS', 'capacitor://localhost,ionic://localhost,http://localhost,https://localhost');
+}
+
 function db(): PDO
 {
     static $pdo = null;
@@ -136,6 +140,29 @@ function json_response(array $payload, int $status = 200): void
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
+}
+
+function handle_mobile_cors(): void
+{
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    if ($origin === '') {
+        return;
+    }
+
+    $allowed = array_filter(array_map('trim', explode(',', MOBILE_ALLOWED_ORIGINS)));
+    if (defined('SITE_URL')) {
+        $siteOrigin = parse_url(SITE_URL, PHP_URL_SCHEME) . '://' . parse_url(SITE_URL, PHP_URL_HOST);
+        if ($siteOrigin !== '://') {
+            $allowed[] = $siteOrigin;
+        }
+    }
+
+    if (in_array($origin, array_unique($allowed), true)) {
+        header('Access-Control-Allow-Origin: ' . $origin);
+        header('Access-Control-Allow-Methods: POST, OPTIONS');
+        header('Access-Control-Allow-Headers: Content-Type');
+        header('Access-Control-Max-Age: 86400');
+    }
 }
 
 function calculate_price(float $weightKg): int
