@@ -2,6 +2,16 @@
 
 PHP/MySQL cake order configurator with a Telegram bot webhook.
 
+## Start Here
+
+- [User Guide](docs/USER_GUIDE.md) - how customers use the website, bot, and cabinet.
+- [Admin Guide](docs/ADMIN_GUIDE.md) - how confectioners use magic-link admin and customer cabinets.
+- [Deployment Guide](docs/DEPLOYMENT.md) - how to install on PHP/MySQL hosting.
+- [Roadmap](docs/ROADMAP.md) - current product direction and planned improvements.
+- [Security Policy](SECURITY.md) - secrets, tokens, cabinet links, and vulnerability handling.
+- [GitHub Tabs Guide](docs/GITHUB_TABS.md) - how to use this repository's Code, Issues, PRs, Actions, Projects, Wiki, Security, and Insights tabs.
+- [Suggested Actions Workflow](docs/ACTIONS_WORKFLOW.md) - CI workflow to enable when the token has `workflow` permission.
+
 ## Project Value
 
 This project helps customers order a custom cake without a long consultation at the very beginning. Instead of asking the user to know cake weight, technical decoration details, or filling names in advance, the configurator walks them through simple choices: number of guests, recommended cake weight, filling, print, inscription, delivery date, and address.
@@ -46,3 +56,13 @@ https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://example.com/tort/tele
 - `app.php` - shared database, i18n, schema and helper functions.
 - `assets/` - styles, scripts, logo, filling and design images.
 - `schema.sql` - MySQL tables.
+
+## GitHub Collaboration
+
+This repository includes:
+
+- Issue templates for bugs, features, and setup help.
+- Pull request template for safer reviews.
+- Suggested GitHub Actions checks for required files, PHP syntax, and obvious secret leaks.
+- Security policy for production tokens, database credentials, and private cabinet links.
+- Documentation for users, admins, deployment, and roadmap.
