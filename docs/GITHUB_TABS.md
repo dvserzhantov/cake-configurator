@@ -16,7 +16,7 @@ Use Pull Requests for code and documentation changes. The template reminds contr
 
 ## Actions
 
-Use the suggested workflow in `docs/ACTIONS_WORKFLOW.md` to check repository health, required files, accidental `config.php` commits, obvious secret leaks, and PHP syntax. GitHub requires a token with the `workflow` scope to push this file under `.github/workflows/`.
+The workflow in `.github/workflows/project-checks.yml` checks repository health, required files, accidental `config.php` commits, obvious secret leaks, and PHP syntax.
 
 ## Projects
 

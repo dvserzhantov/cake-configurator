@@ -10,7 +10,7 @@ PHP/MySQL cake order configurator with a Telegram bot webhook.
 - [Roadmap](docs/ROADMAP.md) - current product direction and planned improvements.
 - [Security Policy](SECURITY.md) - secrets, tokens, cabinet links, and vulnerability handling.
 - [GitHub Tabs Guide](docs/GITHUB_TABS.md) - how to use this repository's Code, Issues, PRs, Actions, Projects, Wiki, Security, and Insights tabs.
-- [Suggested Actions Workflow](docs/ACTIONS_WORKFLOW.md) - CI workflow to enable when the token has `workflow` permission.
+- [Actions Workflow](.github/workflows/project-checks.yml) - CI checks for required files, PHP syntax, and obvious secret leaks.
 
 ## Project Value
 
@@ -63,6 +63,6 @@ This repository includes:
 
 - Issue templates for bugs, features, and setup help.
 - Pull request template for safer reviews.
-- Suggested GitHub Actions checks for required files, PHP syntax, and obvious secret leaks.
+- GitHub Actions checks for required files, PHP syntax, and obvious secret leaks.
 - Security policy for production tokens, database credentials, and private cabinet links.
 - Documentation for users, admins, deployment, and roadmap.
