@@ -1,0 +1,14 @@
+config.php
+config.local.php
+uploads/*
+!uploads/.htaccess
+
+_*.php
+*.log
+.DS_Store
+Thumbs.db
+
+# Source screenshots and duplicated Telegram exports are kept out of the repo.
+/диалог/
+/524*.jpg
+/525*.jpg
