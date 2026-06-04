@@ -1,14 +1,14 @@
-# Suggested GitHub Actions Workflow
+# GitHub Actions Workflow
 
-GitHub requires a token with the `workflow` scope to push files under `.github/workflows/`.
-
-When the repository token has that permission, create:
+The repository uses:
 
 ```text
 .github/workflows/project-checks.yml
 ```
 
-with this content:
+The workflow checks required files, accidental `config.php` commits, obvious secret leaks, and PHP syntax.
+
+Reference content:
 
 ```yaml
 name: Project checks
